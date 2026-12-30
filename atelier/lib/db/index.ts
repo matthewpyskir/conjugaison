@@ -14,19 +14,22 @@ const MIGRATIONS = path.join(process.cwd(), "drizzle");
 export async function openDatabase(url = process.env.DATABASE_URL, dir = process.env.PGLITE_DIR ?? path.join(process.cwd(), "data", "pg")): Promise<Db> {
   let db: Db;
   if (url) {
-    const { Pool } = await import("pg");
+    const { Client, Pool } = await import("pg");
     const { drizzle } = await import("drizzle-orm/node-postgres");
     const { migrate } = await import("drizzle-orm/node-postgres/migrator");
     const pool = new Pool({ connectionString: url, max: 5 });
     pool.on("error", (e) => console.error("Database connection dropped:", e.message));
-    // An advisory lock keeps two starting servers from migrating at once.
-    const client = await pool.connect();
+    // An advisory lock keeps two starting servers from migrating at once. Such locks need a direct connection,
+    // which Neon offers separately from the pooled one.
+    const direct = url === process.env.DATABASE_URL ? process.env.DATABASE_URL_UNPOOLED : undefined;
+    const client = new Client({ connectionString: direct || url });
+    await client.connect();
     try {
       await client.query("select pg_advisory_lock(727401)");
       await migrate(drizzle(client, { schema }), { migrationsFolder: MIGRATIONS });
     } finally {
       await client.query("select pg_advisory_unlock(727401)").catch(() => {});
-      client.release();
+      await client.end();
     }
     db = drizzle(pool, { schema }) as unknown as Db;
   } else {

@@ -32,7 +32,10 @@ const ai = createServer((req, res) => {
 
 const salt = randomBytes(16).toString("hex");
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
-  env: { ...process.env, DATABASE_URL: process.env.E2E_DATABASE_URL ?? "", PGLITE_DIR: path.join(tmp, "pg"), ATELIER_PASSPHRASE_HASH: `${salt}:${scryptSync(PASS, salt, 64).toString("hex")}`, ATELIER_SESSION_SECRET: "e".repeat(64),
+  env: { ...process.env, DATABASE_URL: process.env.E2E_DATABASE_URL ?? "", PGLITE_DIR: path.join(tmp, "pg"), 
+    // E2E_HOSTED=1 configures the app the way the one-click deployment does: a passphrase and nothing else.
+    ...(process.env.E2E_HOSTED ? { ATELIER_PASSPHRASE: PASS, ATELIER_PASSPHRASE_HASH: "", ATELIER_SESSION_SECRET: "", DATABASE_URL_UNPOOLED: process.env.E2E_DATABASE_URL }
+      : { ATELIER_PASSPHRASE_HASH: `${salt}:${scryptSync(PASS, salt, 64).toString("hex")}`, ATELIER_SESSION_SECRET: "e".repeat(64) }),
     ANTHROPIC_API_KEY: "test-key", ANTHROPIC_BASE_URL: `http://localhost:${PORT + 1}`, NO_PROXY: "localhost", no_proxy: "localhost", AI_MODEL: "", AI_MODEL_EXPRESSION: "", AI_MONTHLY_BUDGET_USD: "10" },
   stdio: ["ignore", "pipe", "pipe"],
 });

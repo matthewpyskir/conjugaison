@@ -21,24 +21,18 @@ Open <http://localhost:3000>. Your data is kept in the folder `data/`, which is 
 
 Download a backup from **Settings** every month. If you forget the passphrase, run `npm run setup` again; your data is not affected.
 
-## Use it on your iPhone
+## Put it online, for iPhone and computer
 
-The phone needs a copy that is always online. That takes a hosted application and a hosted database. Vercel and Neon both have free plans that should suffice for one person; check their current terms.
+[**Deploy to Vercel**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmatthewpyskir%2Fconjugaison%2Ftree%2Fmain%2Fatelier&project-name=polyglot-atelier&repository-name=polyglot-atelier&env=ATELIER_PASSPHRASE&envDescription=Choose%20a%20passphrase%20of%20at%20least%2012%20characters.%20You%20will%20type%20it%20to%20open%20the%20atelier.&products=%5B%7B%22type%22%3A%22integration%22%2C%22group%22%3A%22postgres%22%7D%5D)
 
-1. **Database.** Create a project at [neon.tech](https://neon.tech). Copy the connection string with *connection pooling switched off* (it begins with `postgresql://`).
-2. **Passphrase.** Run `npm run setup` on your computer. It writes two long values to the file `.env.local`.
-3. **Application.** At [vercel.com](https://vercel.com), import this repository and set **Root Directory** to `atelier`. Under Environment Variables add:
+1. Continue with GitHub, and keep the new repository private.
+2. When asked for a database, choose **Neon** and its free plan.
+3. Enter a passphrase of at least 12 characters as `ATELIER_PASSPHRASE`, and deploy.
+4. Open the address Vercel gives you. On an iPhone, open it in Safari, tap Share, then **Add to Home Screen**.
 
-   | Name | Value |
-   |---|---|
-   | `DATABASE_URL` | the string from step 1 |
-   | `ATELIER_PASSPHRASE_HASH` | from `.env.local` |
-   | `ATELIER_SESSION_SECRET` | from `.env.local` |
-   | `ANTHROPIC_API_KEY` | optional, see below |
+Check the current terms of both free plans. Changing the passphrase means editing that variable in Vercel and deploying again; your data is not affected.
 
-4. Deploy, open the address in Safari, tap Share, then **Add to Home Screen**.
-
-Never put these values in a file that is committed: this repository is public. To move data between copies, download a backup from one and restore it in the other. Vercel refuses uploads above about 4.5 MB; restore a larger backup from your own computer, with `DATABASE_URL` in `.env.local` pointing to the hosted database.
+To move data between copies, download a backup from one and restore it in the other. Vercel refuses uploads above about 4.5 MB; restore a larger backup from your own computer, with `DATABASE_URL` in `.env.local` set to the hosted database.
 
 ## Turn on the AI features
 
