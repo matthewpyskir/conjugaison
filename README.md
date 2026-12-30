@@ -17,3 +17,7 @@ German conjugations come from Morphy (Wolfgang Lezius) via german-pos-dict / kor
 The Polish version lives in [`polski/`](polski/): the 500 most common Polish verbs plus 30 extra *się* verbs, with aspect marked on every verb, present, past (masculine and feminine), future, conditional, imperative, the passive and adverbial participles, and the impersonal -no/-to form.
 
 Polish conjugations come from SGJP, the Grammatical Dictionary of Polish (Institute of Computer Science, Polish Academy of Sciences, BSD 2-clause licence), generated with Morfeusz 2 (dictionary version 2026-06-01). Verb frequency: OpenSubtitles Polish word list. Fonts: Poltawski Nowy and Lato (SIL Open Font License).
+
+## Polyglot Atelier
+
+[`atelier/`](atelier/) holds a separate, larger project: a private language study application with its own server and database. It does not run on GitHub Pages; see [its README](atelier/README.md).
